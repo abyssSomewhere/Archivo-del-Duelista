@@ -38,7 +38,7 @@ function closeMobile() {
         </span>
         <span class="flex flex-col leading-none">
           <span class="font-display text-[0.95rem] font-bold tracking-[0.16em] text-foreground">
-            ARCHIVO DEL DUELISTA
+            ARCHIVO DEL DUELISTA AMATEUR
           </span>
           <span
             class="mt-1.5 text-[0.65rem] font-medium uppercase tracking-[0.32em] text-muted-foreground"
