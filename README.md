@@ -1,2 +1,3 @@
 # Archivo-del-Duelista
-Guia basica para aprender Yu-Gi-Oh
+Guia basica experimental para aprender Yu-Gi-Oh.
+Creado en vue.js
