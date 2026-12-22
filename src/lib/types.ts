@@ -28,6 +28,31 @@ export interface PageLink {
   label: string
 }
 
+export type FieldCardKind = 'monster' | 'fusion' | 'spell' | 'trap' | 'field'
+
+export interface FieldCard {
+  name: string
+  img?: string
+  kind: FieldCardKind
+  faceDown?: boolean
+  defense?: boolean
+}
+
+export interface FieldPileData {
+  count: number
+  top?: FieldCard
+}
+
+export interface FieldBoard {
+  monsters: (FieldCard | null)[]
+  spells: (FieldCard | null)[]
+  field?: FieldCard | null
+  deck: number
+  extraDeck: number
+  gy: FieldPileData
+  banished: FieldPileData
+}
+
 export interface SummonGuide {
   eyebrow: string
   title: string

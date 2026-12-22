@@ -22,7 +22,23 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import DuelField from '@/components/DuelField.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
+import BrandedGate from '@/components/BrandedGate.vue'
+import type { FieldBoard, FieldCard } from '@/lib/types'
+import albionImg from '@/assets/branded/albion.webp'
+import aluberImg from '@/assets/branded/aluber-the-jester.webp'
+import brandedBeastImg from '@/assets/branded/branded-beast.webp'
+import brandedFusionImg from '@/assets/branded/branded-fusion.webp'
+import brandedInRedImg from '@/assets/branded/branded-in-red.webp'
+import brandedLostImg from '@/assets/branded/branded-lost.webp'
+import brandedRetributionImg from '@/assets/branded/branded-retribution.webp'
+import bystialLubellionImg from '@/assets/branded/bystial-lubellion.webp'
+import despianTragedyImg from '@/assets/branded/despian-tragedy.webp'
+import despiaTheaterImg from '@/assets/branded/despia-theater.webp'
+import fallenOfAlbazImg from '@/assets/branded/fallen-of-albaz.webp'
+import lubellionImg from '@/assets/branded/lubellion.webp'
+import mirrorjadeImg from '@/assets/branded/mirrorjade.webp'
 
 const stats = [
   { value: '8000', label: 'Life Points iniciales' },
@@ -80,6 +96,75 @@ const fieldZones = [
     text: 'El Deck es tu pila de robo. El Extra Deck guarda Fusiones, Sincronías, Xyz, Péndulos y Links listos para invocar.',
   },
 ]
+
+const brandedBoard: {
+  opponent: FieldBoard
+  player: FieldBoard
+  extraMonsters: [FieldCard | null, FieldCard | null]
+} = {
+  opponent: {
+    monsters: [
+      { name: 'Monstruo boca abajo', kind: 'monster', faceDown: true, defense: true },
+      { name: 'The Bystial Lubellion', img: bystialLubellionImg, kind: 'monster' },
+      null,
+      { name: 'Fallen of Albaz', img: fallenOfAlbazImg, kind: 'monster', defense: true },
+      null,
+    ],
+    spells: [
+      null,
+      null,
+      { name: 'Branded Beast', img: brandedBeastImg, kind: 'trap' },
+      null,
+      { name: 'Branded in Red · boca abajo', kind: 'spell', faceDown: true },
+    ],
+    field: null,
+    deck: 31,
+    extraDeck: 13,
+    gy: {
+      count: 7,
+      top: { name: 'Branded in Red', img: brandedInRedImg, kind: 'spell' },
+    },
+    banished: {
+      count: 1,
+      top: { name: 'Branded Retribution', img: brandedRetributionImg, kind: 'trap' },
+    },
+  },
+  player: {
+    monsters: [
+      { name: 'Aluber the Jester of Despia', img: aluberImg, kind: 'monster' },
+      null,
+      { name: 'Lubellion the Searing Dragon', img: lubellionImg, kind: 'fusion' },
+      null,
+      { name: 'Monstruo boca abajo', kind: 'monster', faceDown: true, defense: true },
+    ],
+    spells: [
+      { name: 'Branded Lost', img: brandedLostImg, kind: 'spell' },
+      { name: 'Branded Opening · boca abajo', kind: 'spell', faceDown: true },
+      null,
+      { name: 'Branded Beast', img: brandedBeastImg, kind: 'trap' },
+      { name: 'Branded Retribution · boca abajo', kind: 'trap', faceDown: true },
+    ],
+    field: {
+      name: 'Despia, Theater of the Branded',
+      img: despiaTheaterImg,
+      kind: 'field',
+    },
+    deck: 34,
+    extraDeck: 11,
+    gy: {
+      count: 9,
+      top: { name: 'Branded Fusion', img: brandedFusionImg, kind: 'spell' },
+    },
+    banished: {
+      count: 2,
+      top: { name: 'Despian Tragedy', img: despianTragedyImg, kind: 'monster' },
+    },
+  },
+  extraMonsters: [
+    { name: 'Mirrorjade the Iceblade Dragon', img: mirrorjadeImg, kind: 'fusion' },
+    { name: 'Albion the Branded Dragon', img: albionImg, kind: 'fusion' },
+  ],
+}
 
 const phases = [
   {
@@ -393,12 +478,12 @@ const habits = [
       class="relative scroll-mt-24 border-y border-white/[0.06] bg-white/[0.015] py-20 lg:py-24"
     >
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div class="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-10">
           <div>
             <SectionHeading
               eyebrow="Anatomía del duelo"
               title="Aprende a leer el campo"
-              description="Cada zona tiene una función. Saber dónde va cada carta evita la mayoría de los errores de principiante."
+              description="Cada zona tiene una función. El tablero de abajo sigue la disposición de Yu-Gi-Oh! Master Duel y muestra una partida de ejemplo con cartas del arquetipo Branded."
             />
 
             <div class="mt-8 space-y-4">
@@ -412,119 +497,32 @@ const habits = [
                 </div>
               </div>
             </div>
+
+            <div class="mt-7 rounded-xl border border-primary/15 bg-primary/[0.04] p-4">
+              <p class="text-[0.62rem] font-bold uppercase tracking-[0.24em] text-primary">
+                Cómo leer la demostración
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Las cartas boca abajo se muestran con el dorso. Las que están en posición de Defensa
+                aparecen giradas 90°, y cada montón indica cuántas cartas quedan en su pila. Pasa el
+                cursor sobre una zona para ver el nombre de la carta.
+              </p>
+            </div>
           </div>
 
-          <div class="relative">
-            <div
-              class="pointer-events-none absolute -inset-6 rounded-[2rem] bg-accent/10 blur-3xl"
-              aria-hidden="true"
+          <div class="min-w-0">
+            <DuelField
+              :opponent="brandedBoard.opponent"
+              :player="brandedBoard.player"
+              :extra-monsters="brandedBoard.extraMonsters"
             />
-            <div
-              class="relative rounded-2xl border border-primary/20 bg-[#0c0817]/90 p-4 shadow-2xl sm:p-6"
+            <p
+              class="mx-auto mt-5 max-w-xl text-center text-xs leading-relaxed text-muted-foreground"
             >
-              <div class="flex items-center justify-between pb-3">
-                <p
-                  class="text-[0.6rem] font-bold uppercase tracking-[0.24em] text-muted-foreground"
-                >
-                  Lado del oponente
-                </p>
-                <span
-                  class="rounded border border-white/10 px-1.5 py-0.5 text-[0.5rem] uppercase tracking-wider text-muted-foreground"
-                >
-                  5 zonas
-                </span>
-              </div>
-
-              <div class="grid grid-cols-5 gap-1.5">
-                <div
-                  v-for="n in 5"
-                  :key="`om-${n}`"
-                  class="aspect-[3/4] rounded-md border border-white/[0.06] bg-white/[0.02]"
-                />
-              </div>
-              <div class="mt-1.5 grid grid-cols-5 gap-1.5">
-                <div
-                  v-for="n in 5"
-                  :key="`os-${n}`"
-                  class="aspect-[4/3] rounded-md border border-white/[0.06] bg-white/[0.015]"
-                />
-              </div>
-
-              <div class="my-3 flex items-center gap-2">
-                <div
-                  class="flex h-14 flex-1 flex-col items-center justify-center rounded-md border border-dashed border-primary/35 bg-primary/[0.05] text-center"
-                >
-                  <span class="text-[0.5rem] font-bold uppercase tracking-wider text-primary"
-                    >Extra</span
-                  >
-                  <span class="text-[0.5rem] uppercase tracking-wider text-primary/70"
-                    >Monster Zone</span
-                  >
-                </div>
-                <div
-                  class="grid h-14 flex-1 place-items-center rounded-md border border-white/[0.07] bg-white/[0.02] text-center"
-                >
-                  <div>
-                    <span
-                      class="block text-[0.5rem] font-semibold uppercase tracking-wider text-muted-foreground"
-                      >Field</span
-                    >
-                    <span
-                      class="block text-[0.5rem] uppercase tracking-wider text-muted-foreground/60"
-                      >Spell</span
-                    >
-                  </div>
-                </div>
-                <div
-                  class="flex h-14 flex-1 flex-col items-center justify-center rounded-md border border-dashed border-primary/35 bg-primary/[0.05] text-center"
-                >
-                  <span class="text-[0.5rem] font-bold uppercase tracking-wider text-primary"
-                    >Extra</span
-                  >
-                  <span class="text-[0.5rem] uppercase tracking-wider text-primary/70"
-                    >Monster Zone</span
-                  >
-                </div>
-              </div>
-
-              <div class="grid grid-cols-5 gap-1.5">
-                <div
-                  v-for="n in 5"
-                  :key="`ps-${n}`"
-                  class="aspect-[4/3] rounded-md border border-white/[0.06] bg-white/[0.015]"
-                />
-              </div>
-              <div class="mt-1.5 grid grid-cols-5 gap-1.5">
-                <div
-                  v-for="n in 5"
-                  :key="`pm-${n}`"
-                  class="aspect-[3/4] rounded-md border border-white/[0.08] bg-white/[0.025]"
-                />
-              </div>
-
-              <div class="flex items-center justify-between pt-3">
-                <p
-                  class="text-[0.6rem] font-bold uppercase tracking-[0.24em] text-muted-foreground"
-                >
-                  Tu lado
-                </p>
-                <span
-                  class="rounded border border-white/10 px-1.5 py-0.5 text-[0.5rem] uppercase tracking-wider text-muted-foreground"
-                >
-                  Main deck
-                </span>
-              </div>
-
-              <div class="mt-4 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
-                <div
-                  v-for="pile in ['Deck', 'Extra Deck', 'Cementerio', 'Destierro']"
-                  :key="pile"
-                  class="rounded-md border border-white/[0.07] bg-white/[0.02] px-2 py-2 text-center text-[0.6rem] font-medium text-muted-foreground"
-                >
-                  {{ pile }}
-                </div>
-              </div>
-            </div>
+              <span class="font-semibold text-foreground">Ejemplo Branded:</span> Mirrorjade y
+              Albion ocupan las Zonas de Monstruos Extra, el Cementerio guarda las Mágicas ya usadas
+              y el Deck sigue listo para el próximo robo.
+            </p>
           </div>
         </div>
       </div>
@@ -700,6 +698,8 @@ const habits = [
         </Card>
       </div>
     </section>
+
+    <BrandedGate />
 
     <section class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
       <div
