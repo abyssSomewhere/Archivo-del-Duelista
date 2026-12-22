@@ -172,7 +172,7 @@ const toneClass = {
   height: 126%;
   width: auto;
   max-width: none;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(0.95);
   transform-origin: center;
   border-radius: clamp(0.14rem, 0.3vw, 0.28rem);
   box-shadow:
@@ -191,11 +191,11 @@ const toneClass = {
 }
 
 .field-zone:hover .field-card.is-defense {
-  transform: translate(-50%, -50%) rotate(90deg) scale(0.78);
+  transform: translate(-50%, -50%) rotate(90deg) scale(0.85);
 }
 
 .field-card.is-defense {
-  transform: translate(-50%, -50%) rotate(90deg) scale(0.72);
+  transform: translate(-50%, -50%) rotate(90deg) scale(0.85);
 }
 
 .card-back {

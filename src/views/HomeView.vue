@@ -26,7 +26,6 @@ import DuelField from '@/components/DuelField.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import BrandedGate from '@/components/BrandedGate.vue'
 import type { FieldBoard, FieldCard } from '@/lib/types'
-import albionImg from '@/assets/branded/albion.webp'
 import aluberImg from '@/assets/branded/aluber-the-jester.webp'
 import brandedBeastImg from '@/assets/branded/branded-beast.webp'
 import brandedFusionImg from '@/assets/branded/branded-fusion.webp'
@@ -162,7 +161,7 @@ const brandedBoard: {
   },
   extraMonsters: [
     { name: 'Mirrorjade the Iceblade Dragon', img: mirrorjadeImg, kind: 'fusion' },
-    { name: 'Albion the Branded Dragon', img: albionImg, kind: 'fusion' },
+    null,
   ],
 }
 
@@ -269,6 +268,7 @@ const habits = [
 </script>
 
 <template>
+  <BrandedGate />
   <div>
     <section class="relative overflow-hidden">
       <div
